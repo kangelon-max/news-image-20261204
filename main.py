@@ -272,9 +272,14 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.png")
-    if not render(out_path):
+    try:
+        rendered = render(out_path)
+    except Exception:
+        rendered = False
+    if not rendered:
         here = os.path.dirname(os.path.abspath(__file__))
         shutil.copyfile(os.path.join(here, "entry.png"), out_path)
+    os.chmod(out_path, 0o644)
     return 0
 
 
